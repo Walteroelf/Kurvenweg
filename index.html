@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kurvenweg">
+<meta name="theme-color" content="#4DB2E6">
+<title>Kurvenweg</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main id="start">
+  <h1>Kurvenweg</h1>
+  <p class="lead">Fahre mit dem Finger oder Stift den Weg entlang. Achte auf die Regeln.</p>
+  <fieldset class="breiten">
+    <legend>Wie breit ist der Weg?</legend>
+    <label><input type="radio" name="breite" value="0"><span>Breit</span></label>
+    <label><input type="radio" name="breite" value="1"><span>Mittel</span></label>
+    <label><input type="radio" name="breite" value="2"><span>Schmal</span></label>
+  </fieldset>
+  <ol id="liste"></ol>
+  <p class="klein">Ohne Konto. Nur die geschafften Wege werden auf diesem Gerät gemerkt.
+    <button type="button" id="loeschen" class="link">Zurücksetzen</button></p>
+</main>
+
+<section id="spiel" hidden>
+  <header>
+    <button type="button" class="knopf leise" id="zurueck">Alle Wege</button>
+    <div id="regeln" aria-live="polite"></div>
+    <button type="button" class="knopf leise" id="neu">Neu</button>
+  </header>
+  <div id="feld"><canvas id="blatt" aria-label="Spielfeld"></canvas></div>
+  <p id="hinweis" aria-live="polite"></p>
+  <div id="ende" hidden role="dialog" aria-labelledby="endeTitel">
+    <div class="karte">
+      <h2 id="endeTitel"></h2>
+      <ul id="bilanz"></ul>
+      <div class="reihe">
+        <button type="button" class="knopf leise" id="ansehen">Spur ansehen</button>
+        <button type="button" class="knopf leise" id="nochmal">Nochmal</button>
+        <button type="button" class="knopf gruen" id="weiter">Weiter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="wege.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

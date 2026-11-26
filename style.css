@@ -1,0 +1,46 @@
+@font-face { font-family: "Andika"; src: url("fonts/andika-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("fonts/andika-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+body { background: var(--hg); }
+[hidden] { display: none !important; }
+.band { display: flex; height: 10px; }
+.band i { flex: 1; background: var(--hellblau); }
+.band i:nth-child(3) { background: var(--gruen); }
+.band i:nth-child(4) { background: var(--hellgruen); }
+.band i:nth-child(5) { background: var(--gelb); }
+.band i:nth-child(6) { background: var(--orange); }
+.band i:nth-child(7) { background: var(--silber); }
+main { max-width: 960px; margin: 0 auto; padding: var(--a-3) var(--a-2) var(--a-4); }
+h1 { font-size: var(--gr-4); margin: 0; }
+.lead { margin: var(--a-1) 0 var(--a-3); }
+.breiten { border: 0; padding: 0; margin: 0 0 var(--a-3); display: flex; flex-wrap: wrap; gap: var(--a-1); }
+.breiten legend { margin-bottom: var(--a-1); padding: 0; }
+.breiten label { position: relative; }
+.breiten input { position: absolute; opacity: 0; }
+.breiten span { display: flex; align-items: center; justify-content: center; min-height: var(--knopf-hoehe); min-width: 120px; border: 2px solid var(--rand); border-radius: var(--rundung); background: var(--karte); cursor: pointer; }
+.breiten input:checked + span { background: var(--app-akzent); color: var(--dunkelblau); border-color: var(--dunkelblau); }
+.breiten input:focus-visible + span { outline: 4px solid var(--gelb); box-shadow: 0 0 0 7px var(--dunkelblau); }
+#liste { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--a-2); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.weg { width: 100%; height: 100%; text-align: left; background: var(--karte); border: 2px solid var(--linie); border-radius: var(--rundung-gross); padding: var(--a-2); display: flex; flex-direction: column; gap: var(--a-1); }
+.weg canvas { width: 100%; aspect-ratio: 1000 / 640; border-radius: var(--rundung); }
+.weg .nr { font-size: var(--gr-2); }
+.weg .was { color: var(--leise); font-size: 0.9rem; }
+.weg .fertig { background: var(--gruen); color: var(--dunkelblau); border-radius: var(--rundung); padding: 0 var(--a-1); align-self: flex-start; }
+.klein { color: var(--leise); font-size: 0.9rem; margin-top: var(--a-3); }
+.link { background: none; border: 0; text-decoration: underline; color: var(--akzent-text); min-height: 48px; }
+
+#spiel { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--hg); padding: var(--a-1) max(var(--a-1), env(safe-area-inset-right)) max(var(--a-1), env(safe-area-inset-bottom)) max(var(--a-1), env(safe-area-inset-left)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#spiel header { display: flex; align-items: center; gap: var(--a-2); }
+#regeln { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--a-1); }
+.regel { display: flex; align-items: center; gap: var(--a-1); background: var(--karte); border-radius: var(--rundung); padding: 2px var(--a-2) 2px var(--a-1); min-height: 48px; }
+.regel canvas { width: 40px; height: 40px; background: var(--weiss); border-radius: 8px; }
+#feld { flex: 1; min-height: 0; margin-top: var(--a-1); display: flex; align-items: center; justify-content: center; }
+#blatt { touch-action: none; border-radius: var(--rundung-gross); }
+#hinweis { margin: var(--a-1) 0 0; text-align: center; min-height: 1.4em; }
+#ende { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(13, 43, 78, 0.55); padding: var(--a-2); }
+.karte { background: var(--karte); border-radius: var(--rundung-gross); padding: var(--a-3); width: min(560px, 100%); max-height: 100%; overflow: auto; }
+.karte h2 { margin: 0 0 var(--a-2); font-size: var(--gr-3); }
+#bilanz { list-style: none; padding: 0; margin: 0 0 var(--a-3); display: grid; gap: var(--a-1); }
+#bilanz li { border-radius: var(--rundung); padding: var(--a-1) var(--a-2); color: var(--dunkelblau); background: var(--hellgruen); }
+#bilanz li.nochmal { background: var(--orange); }
+.reihe { display: flex; flex-wrap: wrap; gap: var(--a-1); justify-content: flex-end; }
+@media (max-width: 600px) { #spiel header { flex-wrap: wrap; justify-content: space-between; } #regeln { order: 3; flex-basis: 100%; } }
